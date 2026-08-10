@@ -1,0 +1,113 @@
+.saved-rooms-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 20, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.saved-rooms-card {
+  background: #141724;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  position: relative;
+  color: #f3f4f6;
+}
+
+.saved-rooms-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.saved-rooms-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.saved-rooms-subtitle {
+  font-size: 0.88rem;
+  color: #9ca3af;
+  margin-bottom: 1.5rem;
+}
+
+.saved-rooms-loading,
+.saved-rooms-empty {
+  text-align: center;
+  padding: 2rem;
+  color: #9ca3af;
+  font-size: 0.95rem;
+  background: #0f111a;
+  border-radius: 10px;
+}
+
+.saved-rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.saved-room-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0f111a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.saved-room-item:hover {
+  border-color: #6366f1;
+  background: #181b2a;
+}
+
+.saved-room-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.saved-room-name {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+.saved-room-meta {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.saved-room-meta code {
+  color: #a5b4fc;
+}
+
+.saved-room-open-btn {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}

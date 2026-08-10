@@ -1,0 +1,991 @@
+/* EditorRoom.css — Updated with tab bar + new panel styles */
+
+.room {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+/* ── Header — Golden Hour UI (#FFB703, #FB8500, #8E3B1E, #2B2D42, #F8F5F0) ── */
+.room__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 1.2rem;
+  min-height: 54px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  flex-shrink: 0;
+  overflow: hidden; /* NOT scrollable — clean single-row header */
+  flex-wrap: nowrap;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.room__header--instructor {
+  background: #2B2D42 !important;
+  border-bottom: 1.5px solid rgba(255, 183, 3, 0.45) !important;
+  box-shadow: 0 4px 25px rgba(255, 183, 3, 0.15);
+}
+
+.room__header::-webkit-scrollbar {
+  display: none;
+}
+
+/* SECTION 1: LEFT — Classroom Branding & Status */
+.room__header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* SECTION 2: CENTER — Instructor Dashboard Group (Golden Highlight Box) */
+.room__header-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.room__dashboard-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* Normal Mode Status Indicator */
+.room__status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.room__status-dot { width: 7px; height: 7px; border-radius: 50%; }
+.room__status.connected .room__status-dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.room__status.disconnected .room__status-dot { background: var(--red); animation: pulse 1s infinite; }
+
+/* SECTION 3: RIGHT — Action Controls */
+.room__header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Logo */
+.room__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: linear-gradient(135deg, #FFB703, #FB8500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+/* Room ID Badge */
+.room__id-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(43, 45, 66, 0.9);
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: #F8F5F0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.room__id-badge:hover {
+  border-color: #FFB703;
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.3);
+  color: #FFB703;
+}
+
+.room__copy-hint { font-size: 0.72rem; color: #a0aec0; }
+
+/* Pulsing Red LIVE Indicator */
+.room__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.room__live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: live-glow 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes live-glow {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; box-shadow: 0 0 4px #ef4444; }
+  50%       { transform: scale(1.35); opacity: 1; box-shadow: 0 0 12px #ef4444; }
+}
+
+.room__lang-select {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.room__run-btn {
+  background: var(--green);
+  color: #000;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border-radius: var(--radius-sm);
+  transition: background var(--t-fast);
+}
+
+.room__run-btn:hover:not(:disabled) { background: var(--green-dim); }
+.room__run-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.room__toggle-btn {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  transition: all var(--t-fast);
+}
+
+.room__toggle-btn.active { border-color: var(--accent); color: var(--accent); }
+
+.room__leave-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--red);
+  font-size: 0.82rem;
+  padding: 4px 10px;
+  transition: all var(--t-fast);
+}
+
+.room__leave-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ── Tab Bar ─────────────────────────────────────────────── */
+.room__tabs {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1rem;
+  gap: 0;
+  flex-shrink: 0;
+  height: 40px;
+}
+
+.room__tab {
+  position: relative;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0 1.2rem;
+  height: 100%;
+  cursor: pointer;
+  transition: color var(--t-fast), border-color var(--t-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.room__tab:hover { color: var(--text-primary); }
+
+.room__tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Dot indicator on Problems tab when a problem is selected */
+.room__tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 4px var(--green);
+}
+
+/* ── Body layout ─────────────────────────────────────────── */
+.room__body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left sidebar */
+.room__sidebar {
+  width: 200px;
+  min-width: 160px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-surface);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* Main content — takes remaining space */
+.room__main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Editor tab layout */
+.room__editor-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.room__editor-wrap {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Whiteboard tab layout */
+.room__whiteboard-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Problems tab layout */
+.room__problems-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-width: 600px;
+  border-right: 1px solid var(--border);
+}
+
+/* AI Interviewer Split-Screen Layout */
+.room__interview-layout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+.room__interview-panel-col {
+  flex: 0 0 440px;
+  max-width: 480px;
+  min-width: 340px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+}
+
+.room__interview-editor-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* Right sidebar: chat */
+.room__chat-col {
+  width: 300px;
+  min-width: 260px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .room__sidebar { display: none; }
+  .room__chat-col { width: 240px; min-width: unset; }
+  .room__logo { display: none; }
+  .room__problems-col { max-width: 100%; }
+  .room__tab { padding: 0 0.75rem; font-size: 0.78rem; }
+}
+
+/* ── AI Pair Programmer Button (header toolbar) ─────────── */
+.room__ai-pair-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(168, 85, 247, 0.1);
+  color: #c084fc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.room__ai-pair-btn:hover {
+  background: rgba(168, 85, 247, 0.22);
+  border-color: rgba(168, 85, 247, 0.6);
+  color: #e9d5ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.3);
+}
+
+.room__ai-pair-btn.active {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+}
+
+.room__ai-pair-btn.typing {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border-color: transparent;
+  color: #fff;
+  animation: ai-btn-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ai-btn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.5); }
+  50%       { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0); }
+}
+
+.room__ai-kbd {
+  font-size: 0.62rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  border: none;
+  color: inherit;
+}
+
+/* Spinner for when AI is typing */
+.room__ai-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ai-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ai-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── AI Pair Overlay container ──────────────────────────── */
+/* Positioned above Monaco editor to show banners + menu    */
+.room__ai-pair-overlay {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+/* Editor column must be relative for the dropdown to anchor */
+.room__editor-col {
+  position: relative;
+}
+
+/* ── Instructor Mode Controls (Golden Hour UI) ─────────── */
+.room__instructor-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  border: 1px solid rgba(251, 133, 0, 0.6);
+  background: linear-gradient(135deg, #FFB703, #FB8500);
+  color: #2B2D42;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(255, 183, 3, 0.35);
+  height: 32px;
+}
+
+.room__instructor-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 5px 18px rgba(255, 183, 3, 0.55);
+  background: linear-gradient(135deg, #facc15, #FFB703);
+}
+
+/* Prominent Rounded Red "End Live Class" Button */
+.room__instructor-btn--end {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  border: 1px solid rgba(239, 68, 68, 0.5) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border-radius: 99px !important;
+  padding: 0.35rem 0.95rem !important;
+  height: 32px !important;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4) !important;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.room__instructor-btn--end:hover {
+  background: linear-gradient(135deg, #f87171, #ef4444) !important;
+  transform: translateY(-1px) scale(1.03) !important;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6) !important;
+}
+
+/* Instructor Tools (Laser, Annotate, Presentation) */
+.room__instructor-tool-btn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 183, 3, 0.25);
+  background: rgba(43, 45, 66, 0.8);
+  color: #F8F5F0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  height: 32px;
+}
+
+.room__instructor-tool-btn:hover {
+  background: rgba(255, 183, 3, 0.2);
+  border-color: #FFB703;
+  color: #FFB703;
+  transform: translateY(-1px);
+}
+
+/* Highlighted Active Tools (Filled Golden/Amber with subtle glow) */
+.room__instructor-tool-btn.active {
+  background: linear-gradient(135deg, #FFB703, #FB8500) !important;
+  border-color: #FB8500 !important;
+  color: #2B2D42 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 14px rgba(255, 183, 3, 0.55), 0 2px 8px rgba(251, 133, 0, 0.4) !important;
+  transform: translateY(-1px) !important;
+}
+
+.room__raise-hand-btn {
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  height: 32px;
+}
+
+.room__raise-hand-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.room__raise-hand-btn.active {
+  background: #ef4444;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+  animation: hand-pulse 1.2s ease-in-out infinite alternate;
+}
+
+/* ── Live Session Timer Badge ────────────────────────────── */
+.room__instructor-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 99px;
+  background: rgba(255, 183, 3, 0.15);
+  border: 1px solid rgba(255, 183, 3, 0.4);
+  color: #FFB703;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  height: 28px;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.2);
+}
+
+.room__instructor-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: timer-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes timer-pulse {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+/* ── Floating Instructor Tools Dock Overlay ──────────────── */
+.room__instructor-floating-dock {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(43, 45, 66, 0.88);
+  backdrop-filter: blur(12px);
+  padding: 0.35rem 0.65rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 183, 3, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 183, 3, 0.25);
+  animation: instructor-dock-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes instructor-dock-pop {
+  from { transform: scale(0.9) translateY(-6px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.room__instructor-dock-btn {
+  padding: 0.32rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 183, 3, 0.25);
+  background: rgba(43, 45, 66, 0.7);
+  color: #F8F5F0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.room__instructor-dock-btn:hover {
+  background: rgba(255, 183, 3, 0.22);
+  border-color: #FFB703;
+  color: #FFB703;
+  transform: translateY(-1px);
+}
+
+.room__instructor-dock-btn.active {
+  background: linear-gradient(135deg, #FFB703, #FB8500) !important;
+  border-color: #FB8500 !important;
+  color: #2B2D42 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 14px rgba(255, 183, 3, 0.6) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Close (✕) cross button inside floating dock */
+.room__instructor-dock-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8F5F0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.room__instructor-dock-close-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: #ef4444;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* 3-Lines (hamburger) toggle button when dock is collapsed */
+.room__instructor-dock-toggle-btn {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 183, 3, 0.5);
+  background: rgba(43, 45, 66, 0.92);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 183, 3, 0.3);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.room__instructor-dock-toggle-btn:hover {
+  transform: scale(1.08);
+  border-color: #FFB703;
+  box-shadow: 0 6px 20px rgba(255, 183, 3, 0.5);
+}
+
+.hamburger-line {
+  width: 16px;
+  height: 2px;
+  background: #FFB703;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+/* ── LIGHT THEME FOR INSTRUCTOR MODE (.room--instructor-active) ── */
+/* HEX Palette: #FFB703 (Golden), #FB8500 (Amber), #8E3B1E (Auburn), #2B2D42 (Slate Navy), #F8F5F0 (Cream White) */
+
+.room--instructor-active {
+  background: #F8F5F0 !important;
+  color: #2B2D42 !important;
+}
+
+/* Navbar in Light Theme */
+.room--instructor-active .room__header {
+  background: #ffffff !important;
+  border-bottom: 2px solid #FFB703 !important;
+  box-shadow: 0 4px 20px rgba(142, 59, 30, 0.08) !important;
+}
+
+.room--instructor-active .room__logo {
+  background: linear-gradient(135deg, #FB8500, #8E3B1E) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  font-weight: 900 !important;
+}
+
+.room--instructor-active .room__id-badge {
+  background: #F8F5F0 !important;
+  border: 1.5px solid #FFB703 !important;
+  color: #2B2D42 !important;
+  font-weight: 700;
+}
+
+.room--instructor-active .room__id-badge:hover {
+  background: #fff8e6 !important;
+  border-color: #FB8500 !important;
+}
+
+.room--instructor-active .room__instructor-timer {
+  background: rgba(255, 183, 3, 0.22) !important;
+  border: 1.5px solid #FB8500 !important;
+  color: #8E3B1E !important;
+  font-weight: 800;
+}
+
+/* Dashboard Group (Center Box) in Light Theme */
+.room--instructor-active .room__dashboard-group {
+  background: linear-gradient(135deg, #fff9e6, #fff3d6) !important;
+  border: 1.5px solid #FFB703 !important;
+  box-shadow: 0 2px 14px rgba(255, 183, 3, 0.3) !important;
+}
+
+.room--instructor-active .room__lang-select {
+  background: #ffffff !important;
+  border: 1px solid #FFB703 !important;
+  color: #2B2D42 !important;
+  font-weight: 600;
+}
+
+.room--instructor-active .room__mode-toggle {
+  background: #eae4d9 !important;
+  border: 1px solid rgba(255, 183, 3, 0.4) !important;
+}
+
+.room--instructor-active .room__mode-btn {
+  color: #525266 !important;
+}
+
+.room--instructor-active .room__mode-btn.active {
+  background: #ffffff !important;
+  color: #8E3B1E !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+  font-weight: 800;
+}
+
+.room--instructor-active .room__run-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.room--instructor-active .room__run-btn--terminal {
+  background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.room--instructor-active .room__ai-pair-btn {
+  background: #ffffff !important;
+  border: 1px solid #FFB703 !important;
+  color: #8E3B1E !important;
+  font-weight: 700;
+}
+
+.room--instructor-active .room__ai-pair-btn.active {
+  background: linear-gradient(135deg, #FFB703, #FB8500) !important;
+  color: #2B2D42 !important;
+}
+
+.room--instructor-active .room__icon-btn {
+  background: #ffffff !important;
+  border: 1px solid rgba(255, 183, 3, 0.35) !important;
+  color: #2B2D42 !important;
+}
+
+.room--instructor-active .room__icon-btn.active {
+  background: #FFB703 !important;
+  color: #2B2D42 !important;
+}
+
+.room--instructor-active .room__leave-btn {
+  background: #fee2e2 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #991b1b !important;
+  font-weight: 700;
+}
+
+.room--instructor-active .room__leave-btn:hover {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* Tab Bar in Light Theme */
+.room--instructor-active .room__tabs {
+  background: #f1ede6 !important;
+  border-bottom: 1.5px solid rgba(255, 183, 3, 0.35) !important;
+}
+
+.room--instructor-active .room__tab {
+  color: #64748b !important;
+  font-weight: 600;
+}
+
+.room--instructor-active .room__tab:hover {
+  color: #8E3B1E !important;
+  background: rgba(255, 183, 3, 0.08) !important;
+}
+
+.room--instructor-active .room__tab.active {
+  background: #ffffff !important;
+  color: #8E3B1E !important;
+  border-bottom: 3px solid #FB8500 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 -2px 10px rgba(255, 183, 3, 0.15) !important;
+}
+
+/* Collaborators Sidebar in Light Theme */
+.room--instructor-active .room__sidebar,
+.room--instructor-active .userlist {
+  background: #f8f5f0 !important;
+  border-right: 1.5px solid rgba(255, 183, 3, 0.35) !important;
+}
+
+.room--instructor-active .userlist__header {
+  background: #f1ede6 !important;
+  color: #8E3B1E !important;
+  border-bottom: 1px solid rgba(255, 183, 3, 0.3) !important;
+  font-weight: 800 !important;
+}
+
+.room--instructor-active .userlist__count {
+  background: #FFB703 !important;
+  color: #2B2D42 !important;
+  font-weight: 800 !important;
+}
+
+.room--instructor-active .userlist__item {
+  background: #ffffff !important;
+  border: 1px solid rgba(255, 183, 3, 0.3) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.room--instructor-active .userlist__item:hover {
+  border-color: #FB8500 !important;
+  box-shadow: 0 2px 8px rgba(255, 183, 3, 0.25) !important;
+}
+
+.room--instructor-active .userlist__name {
+  color: #2B2D42 !important;
+  font-weight: 700 !important;
+}
+
+.room--instructor-active .userlist__role-badge.instructor {
+  background: #ffe6a5 !important;
+  color: #8E3B1E !important;
+  border: 1px solid rgba(142, 59, 30, 0.4) !important;
+  font-weight: 800 !important;
+}
+
+.room--instructor-active .userlist__role-badge.student {
+  background: #e2e8f0 !important;
+  color: #2B2D42 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 700 !important;
+}
+
+/* Chat Sidebar in Light Theme */
+.room--instructor-active .room__chat-col,
+.room--instructor-active .chat {
+  background: #f8f5f0 !important;
+  border-left: 1.5px solid rgba(255, 183, 3, 0.35) !important;
+}
+
+.room--instructor-active .chat__header {
+  background: #f1ede6 !important;
+  color: #8E3B1E !important;
+  border-bottom: 1px solid rgba(255, 183, 3, 0.3) !important;
+  font-weight: 800 !important;
+}
+
+.room--instructor-active .chat__msg-count {
+  color: #FB8500 !important;
+  font-weight: 700 !important;
+}
+
+.room--instructor-active .chat__empty {
+  color: #64748b !important;
+}
+
+.room--instructor-active .chat__msg-bubble {
+  background: #ffffff !important;
+  color: #2B2D42 !important;
+  border: 1px solid rgba(255, 183, 3, 0.35) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+.room--instructor-active .chat__msg-author {
+  color: #8E3B1E !important;
+  font-weight: 700 !important;
+}
+
+.room--instructor-active .chat__msg-time {
+  color: #64748b !important;
+}
+
+.room--instructor-active .chat__msg--mine .chat__msg-bubble {
+  background: linear-gradient(135deg, #FFB703, #FB8500) !important;
+  color: #2B2D42 !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(251, 133, 0, 0.25) !important;
+}
+
+.room--instructor-active .chat__msg--mine .chat__msg-time {
+  color: rgba(43, 45, 66, 0.8) !important;
+}
+
+.room--instructor-active .chat__input-row {
+  background: #f1ede6 !important;
+  border-top: 1px solid rgba(255, 183, 3, 0.3) !important;
+}
+
+.room--instructor-active .chat__input {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(255, 183, 3, 0.4) !important;
+  color: #2B2D42 !important;
+}
+
+.room--instructor-active .chat__input:focus {
+  border-color: #FB8500 !important;
+  box-shadow: 0 0 8px rgba(255, 183, 3, 0.3) !important;
+}
+
+.room--instructor-active .chat__send-btn {
+  background: linear-gradient(135deg, #FFB703, #FB8500) !important;
+  color: #2B2D42 !important;
+  font-weight: 800 !important;
+}
+
+/* Floating Dock in Light Theme */
+.room--instructor-active .room__instructor-floating-dock {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1.5px solid #FFB703 !important;
+  box-shadow: 0 8px 24px rgba(142, 59, 30, 0.15), 0 0 16px rgba(255, 183, 3, 0.25) !important;
+}
+
+.room--instructor-active .room__instructor-dock-btn {
+  background: #f1ede6 !important;
+  border: 1px solid rgba(255, 183, 3, 0.35) !important;
+  color: #2B2D42 !important;
+  font-weight: 700 !important;
+}
+
+.room--instructor-active .room__instructor-dock-btn:hover {
+  background: #fff8e6 !important;
+  color: #8E3B1E !important;
+  border-color: #FFB703 !important;
+}
+
+.room--instructor-active .room__instructor-dock-btn.active {
+  background: linear-gradient(135deg, #FFB703, #FB8500) !important;
+  color: #2B2D42 !important;
+  font-weight: 800 !important;
+}
+
+.room--instructor-active .room__instructor-dock-close-btn {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+}
+
+.room--instructor-active .room__instructor-dock-toggle-btn {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1.5px solid #FFB703 !important;
+}
+
+/* ── Presentation Mode Tweaks ────────────────────────────── */
+.room--presentation .room__tabs {
+  display: flex;
+}
+
+.room--presentation .room__main {
+  flex: 1;
+  max-width: 100%;
+}

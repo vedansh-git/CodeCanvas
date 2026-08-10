@@ -1,0 +1,115 @@
+/* =============================================================
+   InstructorConfirmModal.css — Dark Glassmorphic Dialog
+   ============================================================= */
+
+.instructor-modal__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: instructor-modal-fade 0.2s ease-out;
+}
+
+@keyframes instructor-modal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.instructor-modal__card {
+  width: 90%;
+  max-width: 440px;
+  background: #181825;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(234, 179, 8, 0.15);
+  animation: instructor-modal-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes instructor-modal-pop {
+  from { transform: scale(0.9) translateY(10px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.instructor-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.instructor-modal__icon {
+  font-size: 1.8rem;
+  background: rgba(234, 179, 8, 0.15);
+  padding: 0.4rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.instructor-modal__header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fef08a;
+  margin: 0;
+}
+
+.instructor-modal__body {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.instructor-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.instructor-modal__btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.instructor-modal__btn--cancel {
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.instructor-modal__btn--cancel:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #f1f5f9;
+}
+
+.instructor-modal__btn--confirm {
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+  color: #000;
+  box-shadow: 0 4px 14px rgba(234, 179, 8, 0.4);
+}
+
+.instructor-modal__btn--confirm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(234, 179, 8, 0.6);
+}
+
+.instructor-modal__btn--danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+}
+
+.instructor-modal__btn--danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.6);
+}

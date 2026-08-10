@@ -1,0 +1,139 @@
+/* Whiteboard.css */
+
+.whiteboard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────── */
+.whiteboard__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.whiteboard__toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Color swatches */
+.whiteboard__colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.whiteboard__color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.whiteboard__color-swatch:hover {
+  transform: scale(1.2);
+}
+
+.whiteboard__color-swatch.active {
+  border-color: #fff;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Line widths */
+.whiteboard__widths {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.whiteboard__width-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: all 0.15s;
+}
+
+.whiteboard__width-btn:hover {
+  border-color: var(--accent);
+}
+
+.whiteboard__width-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* Eraser button */
+.whiteboard__eraser-btn {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  transition: all 0.15s;
+}
+
+.whiteboard__eraser-btn:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.whiteboard__eraser-btn.active {
+  background: #ffd16622;
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+/* Clear button */
+.whiteboard__clear-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--red);
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  transition: all 0.15s;
+}
+
+.whiteboard__clear-btn:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+/* ── Canvas area ─────────────────────────────────────────── */
+.whiteboard__canvas-wrap {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: #0a0a12;
+}
+
+.whiteboard__canvas {
+  display: block;
+  max-width: 100%;
+  touch-action: none; /* Prevents scrolling while drawing on touch */
+}

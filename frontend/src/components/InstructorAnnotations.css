@@ -1,0 +1,86 @@
+/* =============================================================
+   InstructorAnnotations.css — Live Canvas Layer
+   ============================================================= */
+
+.instructor-annotations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.instructor-annotations.active {
+  pointer-events: auto;
+}
+
+.instructor-annotations__svg {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.instructor-annotations__toolbar {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(43, 45, 66, 0.95);
+  backdrop-filter: blur(12px);
+  padding: 0.35rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 183, 3, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 183, 3, 0.2);
+  animation: annotate-toolbar-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes annotate-toolbar-pop {
+  from { transform: translateY(-4px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.instructor-annotations__title {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #FFB703;
+  margin-right: 0.2rem;
+  white-space: nowrap;
+}
+
+.instructor-annotations__btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 183, 3, 0.25);
+  color: #F8F5F0;
+  border-radius: 6px;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.instructor-annotations__btn:hover,
+.instructor-annotations__btn.active {
+  background: linear-gradient(135deg, #FFB703, #FB8500);
+  border-color: #FB8500;
+  color: #2B2D42;
+  font-weight: 800;
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.4);
+}
+
+.instructor-annotations__btn--clear {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.instructor-annotations__btn--clear:hover {
+  background: #ef4444;
+  border-color: #dc2626;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
