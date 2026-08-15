@@ -4,6 +4,11 @@ A feature-rich, full-stack real-time collaborative coding platform where multipl
 
 ---
 
+🚀 Live Demo
+🔗 [https://code-canvas-clg.vercel.app/]
+
+---
+
 ## ✨ Features
 
 | Feature | Description |
@@ -112,137 +117,6 @@ collab-code/
     │   └── index.js
     ├── .env
     └── package.json
-```
-
----
-
-## 🚀 Step-by-Step Setup
-
-### Prerequisites
-Make sure you have these installed:
-- **Node.js** v16 or higher → https://nodejs.org
-- **npm** (comes with Node.js)
-- **MongoDB Atlas** database connection string (or local MongoDB)
-
----
-
-### Step 1 — Navigate to Project Directory
-
-```bash
-cd collab-code
-```
-
----
-
-### Step 2 — Set up the Backend
-
-```bash
-# Navigate to backend folder
-cd backend
-
-# Install dependencies
-npm install
-```
-
-Configure `backend/.env`:
-
-```env
-PORT=5000
-CLIENT_URL=http://localhost:3000
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/collabcode?retryWrites=true&w=majority
-JWT_SECRET=collabcode_secret_jwt_key_2026
-GOOGLE_CLIENT_ID=your_google_client_id_here.apps.googleusercontent.com
-GEMINI_API_KEY=your_gemini_api_key_here
-JUDGE0_API_KEY=your_rapidapi_key_here
-```
-
----
-
-### Step 3 — Start the Backend
-
-```bash
-# Inside the backend/ folder
-npm run dev
-```
-
-You should see:
-```
-✅ [MongoDB] Atlas Connected Successfully
-🚀 Server running on http://localhost:5000
-   Accepting connections from: http://localhost:3000
-```
-
----
-
-### Step 4 — Set up the Frontend
-
-Open a **new terminal window/tab** (keep the backend running):
-
-```bash
-# Navigate to frontend folder
-cd frontend
-
-# Install dependencies
-npm install
-```
-
-Configure `frontend/.env`:
-
-```env
-REACT_APP_SERVER_URL=http://localhost:5000
-REACT_APP_GOOGLE_CLIENT_ID=your_google_client_id_here.apps.googleusercontent.com
-```
-
----
-
-### Step 5 — Start the Frontend
-
-```bash
-# Inside the frontend/ folder
-npm start
-```
-
-Your browser will automatically open **http://localhost:3000**
-
----
-
-## 🔌 How It Works (Architecture)
-
-```
-Browser A (Client)              Node.js + Express Server           Browser B (Client)
-──────────────────              ────────────────────────           ──────────────────
-Type Code        ── Socket ──►  Broadcast Edit      ── Socket ──►  Update Monaco Editor
-Send Chat        ── Socket ──►  Persist to MongoDB  ── Socket ──►  Render Chat History
-Run Code         ── HTTP   ──►  Judge0 API / Process ── HTTP  ──►  Display Output
-Sign in Google   ── HTTP   ──►  Google Auth + JWT    ── DB    ──►  Save to MongoDB Atlas
-```
-
----
-
-## 🛠 Supported Languages
-
-| Language | Execution Engine |
-|---|---|
-| JavaScript | Node.js |
-| TypeScript | Node.js / TS-Node |
-| Python | Python 3 |
-| Java | OpenJDK |
-| C++ | GCC |
-| C | GCC |
-| Go | Go Compiler |
-| Rust | Rustc |
-
----
-
-## 📈 Completed Roadmap & Enhancements
-
-- [x] Add User Authentication (JWT + Email/Password & Google OAuth 2.0)
-- [x] Persist Rooms, Code, Chat, and Execution Submissions in MongoDB Atlas
-- [x] Implement Instructor Mode (Live Coding Classroom)
-- [x] Add Gemini AI Pair Programmer & Placement Interviewer
-- [x] Collaborative Multi-user Whiteboard
-- [x] Guest Mode for instant frictionless collaboration
-
 ---
 
 *Made with ❤ by VR*
